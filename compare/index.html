@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare Pocket-AI-S3 vs. Plaud, Omi, Bee &amp; Friend</title>
+<meta name="description" content="Compare Pocket-AI-S3 against Plaud Note, Omi AI, Bee AI, and Friend 2.0 on 3-year cost, local-first privacy, Obsidian sync, and hardware ownership.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0QRV33VEYH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0QRV33VEYH');</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #050608; --card: #0f1115; --card2: #151820; --border: #232730;
+    --ink: #f4f5f7; --dim: #a0a7b5; --acc: #ff5a1f; --ok: #3ddc84; --warn: #ffc107;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(1200px 520px at 50% -120px, rgba(255,90,31,.15), var(--bg) 60%); color: var(--ink); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--border); backdrop-filter: blur(10px); position: sticky; top: 0; background: rgba(5,6,8,.88); z-index: 20; }
+  .nav { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; flex-wrap: wrap; padding: 8px 0; }
+  .brand { font-weight: 800; letter-spacing: .04em; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; }
+  .nav-links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .link { color: var(--dim); text-decoration: none; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+  .link:hover, .link.on { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid transparent; }
+  .btn-pri { background: var(--acc); color: #111; }
+  .btn-sec { background: var(--card2); color: var(--ink); border-color: var(--border); }
+  .eyebrow { color: var(--acc); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
+  h1 { font-size: clamp(30px, 4.5vw, 48px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -.02em; }
+  h2 { font-size: clamp(22px, 3vw, 30px); margin: 0 0 14px; letter-spacing: -.015em; }
+  .lead { color: var(--dim); font-size: 17px; max-width: 740px; margin: 0 0 24px; }
+  .band { padding: 48px 0; border-top: 1px solid var(--border); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .card.ok { border-color: rgba(61,220,132,.4); }
+  .card h3 { margin: 0 0 10px; font-size: 18px; }
+  .card ul { margin: 0; padding-left: 18px; color: var(--dim); font-size: 14px; display: grid; gap: 8px; }
+  .card strong { color: var(--ink); }
+  .cbars { display: grid; gap: 12px; }
+  .cbar-row { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .cbar-row.ours { border-color: var(--acc); background: linear-gradient(180deg, rgba(255,90,31,.08), var(--card)); }
+  .cbar-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; margin-bottom: 6px; }
+  .cbar-track { height: 10px; border-radius: 99px; background: #1e222b; overflow: hidden; margin-bottom: 6px; }
+  .cbar-fill { height: 100%; background: #5a6478; border-radius: 99px; }
+  .cbar-row.ours .cbar-fill { background: var(--acc); }
+  .cbar-note { font-size: 12px; color: var(--dim); }
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 13.5px; }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); background: var(--card2); }
+  td:first-child { font-weight: 700; color: var(--ink); }
+  td.ours-col, th.ours-col { background: rgba(255,90,31,.08); color: var(--ink); font-weight: 600; }
+  footer { border-top: 1px solid var(--border); padding: 28px 0 42px; color: var(--dim); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">⚡ Pocket-AI-S3</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="link" href="/features">Features</a>
+      <a class="link on" href="/compare">Compare</a>
+      <a class="link" href="/s3">Waveshare S3</a>
+      <a class="link" href="/aipi">AIPI Lite</a>
+      <a class="link" href="/#pricing">Pricing</a>
+      <a class="link" href="/#waitlist">Waitlist</a>
+      
+      
+      <a class="btn btn-pri" href="https://app.pocketais3.com/login">Log in</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section style="padding:48px 0 28px;">
+    <div class="eyebrow">Honest Comparison &middot; 2026 Pricing</div>
+    <h1>Pocket-AI-S3 vs. Plaud, Omi, Bee &amp; Friend</h1>
+    <p class="lead">Most AI voice gadgets charge $100 to $270 every year just to keep reading your own memories. We built Pocket-AI-S3 so you can run locally for a one-time $39 Desktop license, or choose a low-cost hosted plan with zero lock-in.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a class="btn btn-pri" href="/#waitlist">Join the Waitlist</a>
+      <a class="btn btn-sec" href="/s3">Flash Waveshare S3</a>
+      <a class="btn btn-sec" href="/aipi">Flash AIPI Lite</a>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="eyebrow">3-Year Total Cost of Ownership</div>
+    <h2>What you actually spend over 3 years (hardware + plans)</h2>
+    <div class="cbars"><div class="cbar-row ours"><div class="cbar-head"><strong>Pocket-AI (AIPI + Desktop App)</strong><span>Yr 1: <b>$98</b> &middot; 3-Yr: <b>$98</b></span></div><div class="cbar-track"><div class="cbar-fill" style="width:14%"></div></div><div class="cbar-note">$59 hardware + $39 Desktop App once. $0/yr after.</div></div><div class="cbar-row ours"><div class="cbar-head"><strong>Pocket-AI (S3 + Desktop App)</strong><span>Yr 1: <b>$138</b> &middot; 3-Yr: <b>$138</b></span></div><div class="cbar-track"><div class="cbar-fill" style="width:19%"></div></div><div class="cbar-note">$99 hardware + $39 Desktop App once. $0/yr after.</div></div><div class="cbar-row ours"><div class="cbar-head"><strong>Pocket-AI (S3 + Hosted Standard)</strong><span>Yr 1: <b>$159</b> &middot; 3-Yr: <b>$357</b></span></div><div class="cbar-track"><div class="cbar-fill" style="width:50%"></div></div><div class="cbar-note">$159 bundle (Yr 1) + $99/yr for Years 2 and 3.</div></div><div class="cbar-row"><div class="cbar-head"><strong>Bee AI (Wristband + Pro)</strong><span>Yr 1: <b>$155</b> &middot; 3-Yr: <b>$355</b></span></div><div class="cbar-track"><div class="cbar-fill" style="width:49%"></div></div><div class="cbar-note">$55-$75 hardware + $99.99/yr Pro for unlimited memory.</div></div><div class="cbar-row"><div class="cbar-head"><strong>Plaud Note (Card + Pro)</strong><span>Yr 1: <b>$259</b> &middot; 3-Yr: <b>$459</b></span></div><div class="cbar-track"><div class="cbar-fill" style="width:64%"></div></div><div class="cbar-note">$159 hardware + $99.99/yr Pro (1,200 min/mo cap).</div></div><div class="cbar-row"><div class="cbar-head"><strong>Friend 2.0 (Necklace + Memory)</strong><span>Yr 1: <b>$369</b> &middot; 3-Yr: <b>$609</b></span></div><div class="cbar-track"><div class="cbar-fill" style="width:85%"></div></div><div class="cbar-note">$249 hardware + $9.99/mo to keep memory past 30 days.</div></div><div class="cbar-row"><div class="cbar-head"><strong>Omi AI (Pendant + Pro)</strong><span>Yr 1: <b>$399</b> &middot; 3-Yr: <b>$939</b></span></div><div class="cbar-track"><div class="cbar-fill" style="width:100%"></div></div><div class="cbar-note">$129 promo hardware + $269.91/yr Pro.</div></div><div class="cbar-row"><div class="cbar-head"><strong>Plaud Note (Card + Unlimited)</strong><span>Yr 1: <b>$399</b> &middot; 3-Yr: <b>$879</b></span></div><div class="cbar-track"><div class="cbar-fill" style="width:94%"></div></div><div class="cbar-note">$159 hardware + $239.99/yr Unlimited.</div></div></div>
+  </section>
+
+  <section class="band">
+    <div class="eyebrow">Feature &amp; Privacy Matrix</div>
+    <h2>Side-by-side breakdown</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Feature</th><th class="ours-col">Pocket-AI-S3</th><th>Plaud Note / NotePin</th><th>Omi AI</th><th>Bee AI</th><th>Friend 2.0</th></tr>
+        </thead>
+        <tbody><tr><td class="">Hardware Price</td><td class="ours-col">$59 (AIPI) / $99 (S3)</td><td class="">$159-$189</td><td class="">$129-$179</td><td class="">$55-$75</td><td class="">$249</td></tr><tr><td class="">Required Subscription</td><td class="ours-col">None ($0 local / $39 Desktop)</td><td class="">$0 (300m) / $100-$240/yr</td><td class="">$0 (300m) / $162-$270/yr</td><td class="">$0 (14d) / $99.99/yr</td><td class="">$0 (30d) / $119.88/yr</td></tr><tr><td class="">Where Raw Audio Lives</td><td class="ours-col">Your MicroSD + Desktop / R2</td><td class="">Plaud Cloud</td><td class="">Phone / Omi Cloud</td><td class="">Bee Cloud</td><td class="">Friend Cloud</td></tr><tr><td class="">Obsidian &amp; Markdown Sync</td><td class="ours-col">Native (direct folder sync)</td><td class="">Manual export</td><td class="">Manual / webhooks</td><td class="">No</td><td class="">No</td></tr><tr><td class="">Local Whisper &amp; Ollama</td><td class="ours-col">Yes (offline-capable)</td><td class="">No</td><td class="">On-phone STT only</td><td class="">No</td><td class="">No</td></tr><tr><td class="">Bring Your Own AI Key</td><td class="ours-col">Yes (Claude, Gemini, DeepSeek)</td><td class="">No</td><td class="">No</td><td class="">No</td><td class="">No</td></tr><tr><td class="">Screen + Watch + Music</td><td class="ours-col">Yes (S3: 31 faces, MP3, Mesh)</td><td class="">E-ink / status only</td><td class="">None</td><td class="">None</td><td class="">None</td></tr><tr><td class="">MagSafe Phone-Call Mic</td><td class="ours-col">No (in-person mic)</td><td class="">Yes (piezo call mic)</td><td class="">No</td><td class="">No</td><td class="">No</td></tr><tr><td class="">Open Source / Self-Host</td><td class="ours-col">Yes (PolyForm + Docker)</td><td class="">No</td><td class="">Open hardware/app</td><td class="">No</td><td class="">No</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="eyebrow">Pros &amp; Cons</div>
+    <h2>Where we win, and where they still beat us</h2>
+    <div class="grid-2">
+      <div class="card ok">
+        <h3>Where Pocket-AI-S3 wins</h3>
+        <ul>
+          <li><strong>Local-first audio ownership:</strong> Raw WAVs save to your MicroSD first, transcribe on your own Whisper server or Desktop App, and sync straight to Obsidian and Markdown.</li>
+          <li><strong>No mandatory subscription:</strong> Buy the hardware and run it locally with Docker or the $39 Desktop App forever. No $100 to $270/yr paywall on your memory.</li>
+          <li><strong>Model and agent freedom:</strong> Switch between local Ollama, Claude, Gemini, DeepSeek, OpenRouter, or ChatJimmy, with an explicit YES on the device before anything goes to the cloud.</li>
+          <li><strong>Multi-device and non-AI utility:</strong> One account covers Waveshare S3 (31 watch faces, MP3/WAV player, tasks, Squatchy RF, MeshCore), AIPI Lite, Innioasis Y2, and Jarvis-Dot.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Where competitors still win today</h3>
+        <ul>
+          <li><strong>Slimmer wearable hardware:</strong> Plaud Note fits on the back of a phone with MagSafe, and Bee/NotePin weigh less than an AMOLED S3 enclosure.</li>
+          <li><strong>MagSafe phone-call recording:</strong> Plaud's piezo mic captures phone calls directly from the phone chassis. Pocket-AI targets in-person voice and meetings.</li>
+          <li><strong>Native mobile Bluetooth apps:</strong> Omi, Plaud, and Bee ship polished iOS and Android companion apps with background BLE sync and calendar push.</li>
+          <li><strong>Built-in speaker diarization:</strong> Plaud includes multi-speaker labeling and 112+ language meeting templates out of the box.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="eyebrow">Which Should You Pick?</div>
+    <h2>Best fit by use case</h2>
+    <div class="grid-3">
+      <div class="card ok">
+        <h3>Obsidian, PKM &amp; Privacy Users</h3>
+        <p style="color:var(--dim);font-size:14px;margin:0;">Pick <strong>Pocket-AI-S3</strong>. Direct Markdown sync, local Whisper/Ollama, and full ownership of your WAV files.</p>
+      </div>
+      <div class="card ok">
+        <h3>All-in-One Pocket Gadget</h3>
+        <p style="color:var(--dim);font-size:14px;margin:0;">Pick <strong>Waveshare S3</strong>. Combines voice AI, MP3 music player, 31 watch faces, tasks, and LoRa MeshCore in one unit.</p>
+      </div>
+      <div class="card">
+        <h3>Phone-Call Recording / Corporate</h3>
+        <p style="color:var(--dim);font-size:14px;margin:0;">Pick <strong>Plaud Note</strong> for MagSafe phone-call capture, or <strong>Bee / Omi</strong> if you want a tiny passive BLE wristband.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Pocket-AI-S3 &middot; A <a href="https://hellodigital.co" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">HelloDigital Product</a>.</span>
+    <span>Source-Available &middot; PolyForm Noncommercial 1.0.0</span>
+  </footer>
+</main>
+</body>
+</html>

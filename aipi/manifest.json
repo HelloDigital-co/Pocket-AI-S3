@@ -1,0 +1,28 @@
+{
+  "name": "Pocket-AI for AIPI Lite",
+  "version": "aipi-0.2.3",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "/aipi/firmware/bootloader.bin",
+          "offset": 0
+        },
+        {
+          "path": "/aipi/firmware/partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "/aipi/firmware/boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "path": "/aipi/firmware/firmware.bin",
+          "offset": 65536
+        }
+      ]
+    }
+  ]
+}

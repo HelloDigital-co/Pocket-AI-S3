@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pocket-AI-S3 — Local-First Pocket AI Recorder</title>
+<meta name="description" content="Local-first pocket AI voice recorder and assistant for Waveshare ESP32-S3 and AIPI Lite. Records to microSD, transcribes locally with Whisper, answers via Ollama &amp; Piper TTS, and syncs to Obsidian.">
+<link rel="canonical" href="https://pocketais3.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pocket-AI-S3 — Local-First Pocket AI Recorder">
+<meta property="og:description" content="Local-first pocket AI voice recorder and assistant for Waveshare ESP32-S3 and AIPI Lite.">
+<meta property="og:url" content="https://pocketais3.com/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Pocket-AI-S3","url":"https://pocketais3.com/"}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0QRV33VEYH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0QRV33VEYH');</script>
 <style>
   :root {
@@ -13,8 +21,9 @@
     --border: #dfdcd1;
     --ink: #111214;
     --dim: #57595e;
-    --acc: #ff5a1f;
-    --acc-hover: #e54d16;
+    --acc: #c83e0b;
+    --acc-hover: #a93207;
+    --eyebrow: #b83708;
     --ok: #3ddc84;
     color-scheme: light;
   }
@@ -316,10 +325,13 @@
   <div class="wrap nav">
     <a class="brand" href="/">⚡ Pocket-AI-S3</a>
     <nav class="nav-links" aria-label="Primary">
-      <a class="link" href="/features">Features</a>
-      <a class="link" href="#hardware">Hardware</a>
-      <a class="link" href="#pricing">Pricing</a>
-      <a class="link" href="#waitlist">Waitlist</a>
+      <a class="link" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;" href="/features">Features</a>
+      <a class="link" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;" href="/compare">Compare</a>
+      <a class="link" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;" href="/s3">Waveshare S3</a>
+      <a class="link" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;" href="/aipi">AIPI Lite</a>
+      <a class="link" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;" href="#pricing">Pricing</a>
+      <a class="link" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;" href="#waitlist">Waitlist</a>
+      
       
       <a class="btn btn-pri" href="https://app.pocketais3.com/login">Log in</a>
     </nav>
@@ -410,30 +422,72 @@
       <div class="spec"><span>Storage</span><strong>MicroSD (SDMMC)</strong></div>
       <div class="spec"><span>Sensors / PMIC</span><strong>QMI8658 &middot; AXP2101</strong></div>
     </div>
+    <h2 style="margin-top:26px;">AIPI Lite (Y006PL01) &mdash; Pocket Voice Cube</h2>
+    <div class="specs">
+      <div class="spec"><span>MCU</span><strong>ESP32-S3 240 MHz</strong></div>
+      <div class="spec"><span>Display</span><strong>128&times;128 Color LCD</strong></div>
+      <div class="spec"><span>Memory</span><strong>16MB Flash &middot; 8MB PSRAM</strong></div>
+      <div class="spec"><span>Audio</span><strong>ES8311 + Mic &amp; Speaker</strong></div>
+      <div class="spec"><span>Controls</span><strong>2 Side Buttons &middot; 450mAh</strong></div>
+      <div class="spec"><span>Setup</span><strong>2-Scan QR Wi-Fi &amp; Link</strong></div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+      <a class="btn btn-pri" href="/aipi">Flash AIPI Firmware (USB)</a>
+      <a class="btn btn-sec" href="https://aipi.com" target="_blank" rel="noopener">Get AIPI Hardware (aipi.com) &rarr;</a>
+    </div>
+  </section>
+
+  <section class="band" id="compare-preview">
+    <div class="eyebrow">Own it vs. rent it</div>
+    <h2>Stop paying $100 to $270 a year to read your own notes</h2>
+    <p style="margin:-6px 0 18px;color:var(--dim);font-size:14px;">Most pocket AI recorders lock your transcripts behind a recurring cloud plan. With Pocket-AI-S3, you can run everything locally on your own machine for $39 once, or pick a hosted plan that stays cheaper over three years.</p>
+    <div class="grid-3">
+      <article class="price-card featured">
+        <h3>Pocket-AI-S3</h3>
+        <div class="price-big">$59&ndash;$99 <small>hardware</small></div>
+        <div style="font-size:12px;font-weight:700;color:var(--ok);margin-bottom:8px;">$0/yr local &middot; $69&ndash;$99/yr hosted</div>
+        <p style="color:var(--dim);font-size:14px;">Raw audio lands on MicroSD first. Syncs straight to Obsidian and Markdown. Bring your own AI keys or run local Ollama.</p>
+      </article>
+      <article class="price-card">
+        <h3>Plaud &amp; Bee AI</h3>
+        <div class="price-big">$155&ndash;$428 <small>Year 1</small></div>
+        <div style="font-size:12px;font-weight:700;color:var(--dim);margin-bottom:8px;">+$99.99 to $239.99 every year</div>
+        <p style="color:var(--dim);font-size:14px;">Great slim hardware, but unlimited memory, integrations, or full transcription minutes require a paid vendor cloud plan.</p>
+      </article>
+      <article class="price-card">
+        <h3>Omi &amp; Friend 2.0</h3>
+        <div class="price-big">$291&ndash;$369 <small>Year 1</small></div>
+        <div style="font-size:12px;font-weight:700;color:var(--dim);margin-bottom:8px;">+$119.88 to $269.91 every year</div>
+        <p style="color:var(--dim);font-size:14px;">Lightweight wearables, but long-term memory and cloud AI queries stay gated behind monthly subscriptions.</p>
+      </article>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+      <a class="btn btn-sec" href="/compare">See full 3-year cost &amp; pro/con comparison &rarr;</a>
+    </div>
   </section>
 
   <section class="band" id="pricing">
-    <div class="eyebrow">Plans &amp; Hardware Kit (AGPL-3.0) &middot; Pricing TBD</div>
-    <h2>Own your data, or let us host your sealed container</h2>
-    <p style="margin:-6px 0 18px;color:var(--dim);font-size:14px;">Estimated pricing below is <strong>TBD and not final yet</strong> while hardware and hosting plans are finalized.</p>
+    <div class="eyebrow">Plans &amp; Licensing (PolyForm Noncommercial 1.0.0)</div>
+    <h2>Own your data with the Desktop App, or let us host it</h2>
+    <p style="margin:-6px 0 18px;color:var(--dim);font-size:14px;">Developers can vet the source and contribute enhancements under <strong>PolyForm Noncommercial 1.0.0</strong> + CLA. Only HelloDigital sells commercial kits, desktop licenses, and hosted plans.</p>
     <div class="grid-3">
       <article class="price-card">
-        <h3>Home (BYOD)</h3>
-        <div class="price-big">$29 <small>/ year</small></div>
-        <div style="font-size:12px;font-weight:700;color:var(--dim);margin-bottom:8px;">+ shipping and handling</div>
-        <p style="color:var(--dim);font-size:14px;">Run the Pocket-AI server on your localhost (Mac, Linux, Pi, or NAS) with MemoryHive included.</p>
+        <h3>Home Desktop App</h3>
+        <div class="price-big">$39 <small>one-time</small></div>
+        <div style="font-size:12px;font-weight:700;color:var(--dim);margin-bottom:8px;">Paid license &middot; macOS / Windows / Linux</div>
+        <p style="color:var(--dim);font-size:14px;">Local Whisper, Piper TTS, USB hardware flasher, and optional remote tunnel on your own machine. No recurring fee.</p>
       </article>
       <article class="price-card featured">
-        <h3>Hosted</h3>
-        <div class="price-big">$68 <small>/ year</small></div>
-        <div style="font-size:12px;font-weight:700;color:var(--dim);margin-bottom:8px;">+ shipping and handling</div>
-        <p style="color:var(--dim);font-size:14px;">Sealed hosted container, remote road gateway, and MemoryHive sync. Export anytime.</p>
+        <h3>Hosted Plans</h3>
+        <div class="price-big">$69&ndash;$99 <small>/ year</small></div>
+        <div style="font-size:12px;font-weight:700;color:var(--dim);margin-bottom:8px;">$69/yr BYOK &middot; $99/yr Standard AI</div>
+        <p style="color:var(--dim);font-size:14px;">US-hosted container, OTA updates, and local audio folder sync. Bring your own API key ($69/yr) or use our included AI pool ($99/yr).</p>
       </article>
       <article class="price-card">
-        <h3>Hardware Kit</h3>
-        <div class="price-big">~$99 <small>kit + 1 yr</small></div>
+        <h3>Hardware Kits</h3>
+        <div class="price-big">$59&ndash;$159 <small>hardware or bundle</small></div>
         <div style="font-size:12px;font-weight:700;color:var(--dim);margin-bottom:8px;">+ shipping and handling</div>
-        <p style="color:var(--dim);font-size:14px;">Pre-configured Waveshare ESP32-S3 AMOLED kit including your first year of Hosted service.</p>
+        <p style="color:var(--dim);font-size:14px;">AIPI Lite ($59) or Waveshare ESP32-S3 AMOLED ($99) hardware-only, or $119 / $159 bundled with 1 year of Hosted Standard.</p>
       </article>
     </div>
 
@@ -452,7 +506,7 @@
 
   <footer>
     <span>Pocket-AI-S3 &middot; A <a href="https://hellodigital.co" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">HelloDigital Product</a>.</span>
-    <span>AGPL-3.0 Open-Source Firmware &amp; Server</span>
+    <span>Source-Available &middot; PolyForm Noncommercial 1.0.0</span>
   </footer>
 </main>
 </body>

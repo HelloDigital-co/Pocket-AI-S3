@@ -1,0 +1,8 @@
+# Pocket-AI-S3
+
+> Local-first pocket AI voice recorder and assistant for Waveshare ESP32-S3 and Blue AIPI Lite.
+
+- [Features & Hardware Comparison](https://pocketais3.com/features/): Filterable features across both devices.
+- [Pocket-AI-S3 vs. Plaud, Omi, Bee & Friend](https://pocketais3.com/compare/): 3-year cost comparison, feature matrix, and pros/cons.
+- [Waveshare ESP32-S3 Firmware & Flasher](https://pocketais3.com/s3/): 1.8" AMOLED touch recorder, 1-click USB flasher, CLI & firmware.bin.
+- [Blue AIPI Lite Firmware & Flasher](https://pocketais3.com/aipi/): 1.44" TFT pocket cube, 1-click USB flasher, CLI, firmware.bin & 128x128 screen captures.

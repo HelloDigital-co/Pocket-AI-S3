@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recordings, Notes &amp; Sync Status — Pocket-AI-S3</title>
+<meta name="description" content="Explore Pocket-AI-S3 features across Waveshare ESP32-S3 and Blue AIPI Lite hardware, compare capabilities, and view real screen captures.">
+<link rel="canonical" href="https://pocketais3.com/features/recordings">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Recordings, Notes &amp; Sync Status — Pocket-AI-S3">
+<meta property="og:description" content="Compare Waveshare ESP32-S3 and AIPI Lite features and view live hardware screen captures.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0QRV33VEYH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0QRV33VEYH');</script>
 <style>
   :root {
@@ -13,8 +18,9 @@
     --border: #dfdcd1;
     --ink: #111214;
     --dim: #57595e;
-    --acc: #ff5a1f;
-    --acc-hover: #e54d16;
+    --acc: #c83e0b;
+    --acc-hover: #a93207;
+    --eyebrow: #b83708;
     color-scheme: light;
   }
   * { box-sizing: border-box; }
@@ -81,17 +87,32 @@
     border-bottom: 1px solid var(--border);
   }
   .subtab {
-    padding: 9px 15px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 9px 16px;
     border-radius: 999px;
-    font-size: 14px;
-    font-weight: 600;
+    font: 600 14px/1 inherit;
     text-decoration: none;
     color: var(--dim);
     background: var(--pad);
     border: 1px solid var(--border);
+    cursor: pointer;
   }
   .subtab:hover { color: var(--ink); background: #e2dfd5; }
   .subtab.active { background: var(--acc); color: #ffffff; border-color: var(--acc); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .cmp-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+  .cmp-table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 14px; }
+  .cmp-table th, .cmp-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .cmp-table thead th { background: var(--pad); }
+  .cmp-table tbody tr:last-child td { border-bottom: 0; }
+  .cmp-head { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; font-size: 15px; color: var(--acc); text-decoration: none; }
+  .cmp-head:hover { text-decoration: underline; }
+  .cmp-sub { display: block; font-size: 12px; font-weight: 500; color: var(--dim); margin-top: 2px; }
+  .cmp-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 500; }
+  .cmp-link:hover { color: var(--acc); text-decoration: underline; }
   .feature-hero {
     display: grid;
     grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
@@ -121,7 +142,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--acc);
+    color: var(--eyebrow);
     margin-bottom: 8px;
   }
   h1 { margin: 0 0 12px; font-size: clamp(28px, 3.8vw, 40px); line-height: 1.12; letter-spacing: -0.02em; }
@@ -154,14 +175,16 @@
   }
   .ex-thumb {
     background: radial-gradient(circle at 50% 48%, #262b34 0%, #15181f 52%, #0b0d10 90%);
+    height: 256px;
     padding: 18px;
     display: grid;
     place-items: center;
     border-bottom: 1px solid var(--border);
   }
   .ex-thumb.screen-only { background: #0a0a0c; }
-  .ex-thumb img { width: 100%; max-width: 240px; height: auto; display: block; border-radius: 12px; }
-  .ex-thumb.screen-only img { max-width: 210px; border: 1px solid #2b2b30; border-radius: 18px; }
+  .ex-thumb img { width: auto; max-width: 220px; max-height: 220px; height: auto; display: block; border-radius: 12px; object-fit: contain; }
+  .ex-thumb.screen-only img { max-width: 200px; max-height: 216px; border: 1px solid #2b2b30; border-radius: 16px; }
+  .ex-thumb img.aipi-px { width: 188px; height: 188px; image-rendering: pixelated; border-radius: 10px; }
   .ex-body { padding: 18px; display: grid; gap: 6px; }
   .ex-body h3 { margin: 0; font-size: 16px; }
   .ex-body p { margin: 0; color: var(--dim); font-size: 14px; }
@@ -185,10 +208,13 @@
   <div class="wrap nav">
     <a class="brand" href="/">⚡ Pocket-AI-S3</a>
     <nav class="nav-links" aria-label="Primary">
-      <a class="link" href="/features">Features</a>
-      <a class="link" href="/#hardware">Hardware</a>
-      <a class="link" href="/#pricing">Pricing</a>
-      <a class="link" href="/#waitlist">Waitlist</a>
+      <a class="link" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;" href="/features">Features</a>
+      <a class="link" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;" href="/compare">Compare</a>
+      <a class="link" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;" href="/s3">Waveshare S3</a>
+      <a class="link" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;" href="/aipi">AIPI Lite</a>
+      <a class="link" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;" href="/#pricing">Pricing</a>
+      <a class="link" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;" href="/#waitlist">Waitlist</a>
+      
       
       <a class="btn btn-pri" href="https://app.pocketais3.com/login">Log in</a>
     </nav>
@@ -197,7 +223,7 @@
 
 <main class="wrap">
   <nav class="subtabs" aria-label="Feature screens">
-    <a class="subtab" href="/features">All Screens</a><a class="subtab" href="/features/clock">Clock &amp; Briefing</a><a class="subtab" href="/features/recorder">Voice Recorder</a><a class="subtab" href="/features/agent">AI Agent</a><a class="subtab active" href="/features/recordings" aria-current="page">Recordings &amp; Sync</a><a class="subtab" href="/features/tasks">Tasks &amp; Playback</a><a class="subtab" href="/features/tools">Focus, Mesh &amp; Tools</a>
+    <a class="subtab" href="/features">All Screens</a><a class="subtab" href="/features/clock">Clock &amp; Briefing</a><a class="subtab" href="/features/recorder">Voice Recorder</a><a class="subtab" href="/features/agent">AI Agent</a><a class="subtab active" href="/features/recordings" aria-current="page">Recordings &amp; Sync</a><a class="subtab" href="/features/tasks">Tasks &amp; Playback</a><a class="subtab" href="/features/tools">Focus, Mesh &amp; Tools</a><a class="subtab" href="/features/aipi">AIPI Lite</a>
   </nav>
 
   
@@ -226,7 +252,7 @@
 
   <footer>
     <span>Pocket-AI-S3 &middot; A <a href="https://hellodigital.co" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">HelloDigital Product</a>.</span>
-    <span>AGPL-3.0 Open-Source Firmware &amp; Server</span>
+    <span>Source-Available &middot; PolyForm Noncommercial 1.0.0</span>
   </footer>
 </main>
 </body>

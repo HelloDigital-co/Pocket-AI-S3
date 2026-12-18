@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Waveshare ESP32-S3 Pocket-AI — Pocket-AI-S3</title>
+  <meta name="description" content="Flash Pocket-AI-S3 firmware onto Waveshare ESP32-S3-Touch-AMOLED-1.8 via Chrome Web USB or single CLI command, download firmware.bin, and view 368x448 screen captures.">
+  <link rel="canonical" href="https://pocketais3.com/s3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Waveshare ESP32-S3 Pocket-AI — Pocket-AI-S3">
+  <meta property="og:description" content="Flash Pocket-AI-S3 firmware onto Waveshare ESP32-S3-Touch-AMOLED-1.8 via Chrome Web USB or single CLI command, download firmware.bin, and view 368x448 screen captures.">
+  <meta property="og:url" content="https://pocketais3.com/s3">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Waveshare ESP32-S3 Pocket-AI","description":"Flash Pocket-AI-S3 firmware onto Waveshare ESP32-S3-Touch-AMOLED-1.8 via Chrome Web USB or single CLI command, download firmware.bin, and view 368x448 screen captures.","url":"https://pocketais3.com/s3","brand":{"@type":"Brand","name":"Pocket-AI-S3"}}</script>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0QRV33VEYH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0QRV33VEYH');</script>
+  <style>
+    :root{--bg:#f7f6f2;--surface:#ffffff;--pad:#eceae2;--border:#dfdcd1;--ink:#111214;--dim:#57595e;--acc:#c83e0b;--acc-hover:#a93207;--eyebrow:#b83708;color-scheme:light}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+    a{color:inherit}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+    header{position:sticky;top:0;z-index:20;background:rgba(247,246,242,0.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+    .brand{font-weight:800;font-size:16px;letter-spacing:.04em;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+    .nav-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .nav-links a.link{color:var(--dim);text-decoration:none;font-size:14px;font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+    .nav-links a.link:hover,.nav-links a.link.on{color:var(--ink)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:12px;font:700 14px/1 inherit;text-decoration:none;border:0;cursor:pointer;gap:8px}
+    .btn-pri{background:var(--acc);color:#fff}.btn-pri:hover{background:var(--acc-hover)}
+    .btn-sec{background:var(--pad);color:var(--ink);border:1px solid var(--border)}.btn-sec:hover{background:#e2dfd5}
+    .switcher{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0 6px;border-bottom:1px solid var(--border)}
+    .sw{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;color:var(--dim);background:var(--pad);border:1px solid var(--border)}
+    .sw:hover{color:var(--ink);background:#e2dfd5}.sw.active{background:var(--acc);color:#fff;border-color:var(--acc)}
+    .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,0.95fr);gap:28px;padding:28px 0 36px;align-items:start}
+    .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--eyebrow);margin-bottom:8px}
+    h1{margin:0 0 12px;font-size:clamp(28px,3.8vw,40px);line-height:1.12;letter-spacing:-.02em}
+    .lead{margin:0 0 18px;color:var(--dim);font-size:16.5px;max-width:56ch}
+    .flash-card{background:#0d1015;color:#f3f4f6;border:1px solid #262b35;border-radius:18px;padding:22px;display:grid;gap:14px;box-shadow:0 18px 40px rgba(17,18,20,0.16)}
+    .pill{display:inline-block;background:#2d1a0b;color:#ff8a5b;border:1px solid #7c2d12;border-radius:99px;padding:4px 10px;font:600 12px ui-monospace,monospace}
+    .flash-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .btn-dark-pri{background:#ff5a1f;color:#111214;font-weight:800}
+    .btn-dark-sec{background:#1b2029;color:#f3f4f6;border:1px solid #333a47}
+    .cli-box{background:#06080b;border:1px solid #262b35;border-radius:10px;padding:10px 12px;display:grid;gap:8px}
+    .cli-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#9ca3af}
+    .cli-box pre{margin:0;overflow:auto;font:12.5px/1.45 ui-monospace,monospace;color:#e5e7eb;white-space:pre-wrap;word-break:break-all}
+    .copy-btn{min-height:36px;padding:6px 12px;border-radius:8px;background:#1f242d;color:#fff;border:1px solid #3b4252;font:600 12px inherit;cursor:pointer}
+    .section{padding:28px 0;border-top:1px solid var(--border)}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .step{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
+    .step p{margin:6px 0 0;font-size:14px;color:var(--dim)}
+    .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+    .spec{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+    .spec span{display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+    .spec strong{font-size:14px}
+    .screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+    .scard{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:grid;align-content:start}
+    .scard-img{background:#0a0a0c;height:240px;padding:16px;display:grid;place-items:center;border-bottom:1px solid var(--border)}
+    .scard-img img{max-width:196px;max-height:208px;width:auto;height:auto;border-radius:12px;border:1px solid #2b2b30;object-fit:contain}
+    .scard-img img.aipi-px{width:184px;height:184px;image-rendering:pixelated;border-radius:10px}
+    .scard-body{padding:16px;display:grid;gap:6px}
+    .scard-body h3{margin:0;font-size:15.5px}.scard-body p{margin:0;font-size:13.5px;color:var(--dim)}
+    footer{border-top:1px solid var(--border);padding:24px 0 40px;color:var(--dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    @media(max-width:860px){.hero{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">⚡ Pocket-AI-S3</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="link" href="/features">Features</a>
+      <a class="link" href="/compare">Compare</a>
+      <a class="link on" href="/s3">Waveshare S3</a>
+      <a class="link" href="/aipi">AIPI Lite</a>
+      <a class="link" href="/#pricing">Pricing</a>
+      <a class="link" href="/#waitlist">Waitlist</a>
+      <a class="btn btn-pri" href="https://app.pocketais3.com/login">Log in</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="switcher" aria-label="Hardware devices">
+    <a class="sw active" href="/s3" aria-current="page">Waveshare ESP32-S3 (AMOLED)</a>
+    <a class="sw" href="/aipi">Blue AIPI Lite (Y006PL01)</a>
+    <a class="sw" href="/features">Compare All Features &rarr;</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Waveshare ESP32-S3-Touch-AMOLED-1.8 (V2)</div>
+      <h1>Pocket-AI for Waveshare ESP32-S3 AMOLED.</h1>
+      <p class="lead">1.8&quot; 368&times;448 AMOLED touch screen, microSD recording, 31 watch faces, local Whisper &amp; Jarvis voice assistant, tasks, and MeshCore tools.</p>
+      <div class="flash-acts">
+        <a class="btn btn-sec" href="/features?device=s3">Filter Features &rarr;</a>
+        <a class="btn btn-sec" href="/#waitlist">Order Kit / Waitlist &rarr;</a>
+      </div>
+    </div>
+
+    <div class="flash-card">
+      <div><span class="pill">Release 1.0.0 &middot; Open Firmware</span></div>
+      <div class="flash-acts">
+        <esp-web-install-button manifest="/s3/manifest.json">
+          <button slot="activate" class="btn btn-dark-pri" type="button">Flash via Chrome / Edge (USB)</button>
+        </esp-web-install-button>
+        <a class="btn btn-dark-sec" href="/s3/firmware/firmware.bin">Download firmware.bin</a>
+      </div>
+      <div class="cli-box">
+        <div class="cli-top">
+          <span>Single-command CLI flash (<code>esptool</code>)</span>
+          <button type="button" class="copy-btn" onclick="copyCli(this)" aria-live="polite">Copy CLI</button>
+        </div>
+        <pre id="cli-cmd">esptool --chip esp32s3 --baud 921600 write_flash 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin</pre>
+      </div>
+      <p style="margin:0;font-size:12.5px;color:#9ca3af;">Web USB flashing works in Chrome, Edge, or Arc on desktop. Zero Wi-Fi passwords or API keys are baked in.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">Setup</div>
+    <h2 style="margin:0 0 14px;font-size:22px;">3-Step Bring-Up</h2>
+    <div class="steps"><div class="step"><strong>1. Plug in USB-C</strong><p>Click <em>Flash via Chrome / Edge (USB)</em> or run the single <code>esptool</code> command.</p></div><div class="step"><strong>2. Join Wi-Fi</strong><p>Pull down from the top edge for <strong>Settings &rarr; Wi-Fi</strong> or scan the setup QR.</p></div><div class="step"><strong>3. Link Account</strong><p>Open <a href="https://app.pocketais3.com/devices/connect" style="color:var(--acc);font-weight:600;">/devices/connect</a> to claim your unit.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">Running on Hardware</div>
+    <h2 style="margin:0 0 14px;font-size:22px;">Features &amp; Screen Captures</h2>
+    <div class="screens"><article class="scard" id="clock"><div class="scard-img"><img class="" src="/design/cutout/screen-01-clock.png" alt="Wake-on-lift 1.8-inch AMOLED watch face with live local weather, moon phase, step counter, and an AI Daily Briefing pulled from your localhost." loading="lazy"></div><div class="scard-body"><h3>Clock, Weather &amp; Daily Briefing</h3><p>Wake-on-lift 1.8-inch AMOLED watch face with live local weather, moon phase, step counter, and an AI Daily Briefing pulled from your localhost.</p></div></article><article class="scard" id="recorder"><div class="scard-img"><img class="" src="/design/cutout/screen-02-record.png" alt="Capture meetings, lectures, and quick voice memos directly to your MicroSD card in uncompressed WAV — zero cloud dependency required." loading="lazy"></div><div class="scard-body"><h3>One-Press Voice &amp; Meeting Recorder</h3><p>Capture meetings, lectures, and quick voice memos directly to your MicroSD card in uncompressed WAV — zero cloud dependency required.</p></div></article><article class="scard" id="agent"><div class="scard-img"><img class="" src="/design/cutout/screen-03-jarvis.png" alt="Hold-to-talk Q&amp;A grounded in your Obsidian vault, worklogs, and MemoryHive summaries — running on your localhost by default." loading="lazy"></div><div class="scard-body"><h3>AI Agent Voice Assistant</h3><p>Hold-to-talk Q&amp;A grounded in your Obsidian vault, worklogs, and MemoryHive summaries — running on your localhost by default.</p></div></article><article class="scard" id="recordings"><div class="scard-img"><img class="" src="/design/cutout/screen-04-recordings.png" alt="Browse recent clips, AI meeting notes, and sync status directly on the 1.8-inch touch display with instant playback." loading="lazy"></div><div class="scard-body"><h3>Recordings, Notes &amp; Sync Status</h3><p>Browse recent clips, AI meeting notes, and sync status directly on the 1.8-inch touch display with instant playback.</p></div></article><article class="scard" id="tasks"><div class="scard-img"><img class="" src="/design/cutout/screen-05-task-detail.png" alt="Review action items extracted from your meetings, jump straight to the exact audio clip, and mark tasks done from your pocket." loading="lazy"></div><div class="scard-body"><h3>On-Device Tasks &amp; Audio Playback</h3><p>Review action items extracted from your meetings, jump straight to the exact audio clip, and mark tasks done from your pocket.</p></div></article><article class="scard" id="tools"><div class="scard-img"><img class="" src="/design/cutout/06-desk-charging-sync.png" alt="Beyond recording and AI, Pocket-AI-S3 packs a Pomodoro focus timer, stopwatch, battery telemetry, Squatchy companion, off-grid MeshCore LoRa, and PIN lock." loading="lazy"></div><div class="scard-body"><h3>Focus Timer, Companion, MeshCore &amp; Security</h3><p>Beyond recording and AI, Pocket-AI-S3 packs a Pomodoro focus timer, stopwatch, battery telemetry, Squatchy companion, off-grid MeshCore LoRa, and PIN lock.</p></div></article></div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">Specifications</div>
+    <h2 style="margin:0 0 14px;font-size:22px;">Hardware Blueprint</h2>
+    <div class="specs"><div class="spec"><span>MCU</span><strong>ESP32-S3R8 240 MHz</strong></div><div class="spec"><span>Display</span><strong>1.8&quot; 368x448 AMOLED (CO5300 / CST816)</strong></div><div class="spec"><span>Memory</span><strong>16MB Flash · 8MB PSRAM</strong></div><div class="spec"><span>Audio</span><strong>ES8311 + Digital Mic</strong></div><div class="spec"><span>Storage</span><strong>MicroSD (SDMMC)</strong></div><div class="spec"><span>Sensors / RTC</span><strong>QMI8658 · AXP2101 · PCF85063</strong></div></div>
+  </section>
+
+  <footer>
+    <span>Pocket-AI-S3 &middot; A <a href="https://hellodigital.co" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">HelloDigital Product</a>.</span>
+    <span><a href="https://app.pocketais3.com/devices/connect">Connect Device</a> &middot; <a href="https://app.pocketais3.com/chats">Chats</a> &middot; <a href="https://app.pocketais3.com/recordings">Recordings</a></span>
+  </footer>
+</main>
+<script>
+function copyCli(btn) {
+  const text = document.getElementById('cli-cmd').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = 'Copy CLI'; }, 1800);
+  });
+}
+</script>
+</body>
+</html>
